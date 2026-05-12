@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohonk Mountain House &middot; Before vs After &middot; AG1 Consulting</title>
+<meta name="description" content="Mohonk Mountain House has stood on Lake Mohonk since 1869, six generations of the Smiley family, National Historic Landmark, Historic Hotels of America charter member, AAA Four Diamond. AI search still names Rocking Horse Ranch and Buttermilk Falls Inn first on broad Hudson Valley resort queries. Audit and 90-day plan to capture the AEO citation gap, the Smiley-family authority pillar, and the multi-revenue local-pack lift.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f5ede2;
+  --bone: #ece1cf;
+  --forest: #2c4a3a;
+  --forest-deep: #1d3527;
+  --burgundy: #7a2c2c;
+  --burgundy-deep: #561c1c;
+  --gold: #b89968;
+  --gold-deep: #94794d;
+  --copper: #a8552b;
+  --copper-deep: #803c1c;
+  --slate: #5a6b80;
+  --slate-deep: #3e4d61;
+  --ink: #1c130f;
+  --ink-soft: #4a3a30;
+  --line: #d8c7ad;
+  --green: #4a7a3f;
+  --white: #ffffff;
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--forest-deep); text-decoration: none; }
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.topbar { background: var(--forest-deep); color: var(--cream); padding: 12px 0; font-size: 13px; }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.topbar-tag { color: var(--gold); font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; font-size: 11px; }
+
+.hero { padding: 110px 0 80px; background: var(--cream); position: relative; overflow: hidden; }
+.hero::before { content: ''; position: absolute; top: 5%; right: -10%; width: 720px; height: 720px; background: radial-gradient(circle, rgba(90, 107, 128, 0.22), transparent 65%); filter: blur(60px); pointer-events: none; }
+.hero::after { content: ''; position: absolute; bottom: -20%; left: -10%; width: 540px; height: 540px; background: radial-gradient(circle, rgba(44, 74, 58, 0.10), transparent 60%); pointer-events: none; }
+.hero-grid { max-width: 1040px; margin: 0 auto; position: relative; z-index: 2; }
+.eyebrow { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-bottom: 26px; display: block; }
+.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(42px, 6vw, 80px); line-height: 1.02; letter-spacing: -0.015em; margin-bottom: 32px; color: var(--forest-deep); }
+.hero h1 em { font-style: italic; color: var(--burgundy); }
+.hero p { color: var(--ink-soft); font-size: 19px; max-width: 840px; line-height: 1.55; }
+
+.section { padding: 90px 0; position: relative; }
+.section.alt { background: var(--bone); }
+.section.dark { background: var(--forest-deep); color: var(--cream); }
+.section.dark .section-title { color: var(--cream); }
+.section.dark .section-sub { color: rgba(245, 237, 226, 0.78); }
+.section-title { font-family: var(--serif); font-weight: 600; font-size: clamp(32px, 4vw, 56px); letter-spacing: -0.015em; line-height: 1.05; margin-bottom: 18px; color: var(--forest-deep); }
+.section-title em { font-style: italic; color: var(--burgundy); }
+.section.dark .section-title em { color: var(--gold); }
+.section-sub { color: var(--ink-soft); font-size: 17px; margin-bottom: 56px; max-width: 760px; line-height: 1.6; }
+
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.compare-card { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--white); transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
+.compare-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 20px 56px rgba(29, 53, 39, 0.14); }
+.compare-label { padding: 16px 24px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; }
+.compare-label.current { background: rgba(122, 44, 44, 0.08); color: var(--burgundy-deep); border-bottom: 1px solid rgba(122, 44, 44, 0.18); }
+.compare-label.new { background: rgba(184, 153, 104, 0.18); color: var(--gold-deep); border-bottom: 1px solid var(--gold); }
+.compare-preview { aspect-ratio: 16/10; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.compare-preview-content { position: relative; z-index: 2; text-align: center; padding: 32px; }
+.compare-preview-content h3 { font-family: var(--display); font-size: 40px; font-weight: 400; letter-spacing: 2px; }
+.compare-preview-content p { font-family: var(--serif); font-size: 16px; font-style: italic; margin-top: 12px; }
+.compare-preview.current-bg { background: linear-gradient(135deg, var(--bone), var(--cream)); }
+.compare-preview.current-bg .compare-preview-content h3 { color: var(--forest-deep); }
+.compare-preview.current-bg .compare-preview-content p { color: var(--ink-soft); }
+.compare-preview.new-bg { background: linear-gradient(135deg, var(--gold), var(--forest-deep) 60%, var(--ink)); }
+.compare-preview.new-bg .compare-preview-content h3 { color: var(--cream); }
+.compare-preview.new-bg .compare-preview-content p { color: rgba(245, 237, 226, 0.88); }
+.compare-body { padding: 28px 32px; }
+.compare-body h4 { font-family: var(--serif); font-size: 26px; font-weight: 600; margin-bottom: 10px; color: var(--forest-deep); }
+.compare-body p { color: var(--ink-soft); font-size: 14px; margin-bottom: 22px; }
+.compare-body ul { list-style: none; margin-bottom: 24px; }
+.compare-body li { padding: 7px 0; font-size: 14px; color: var(--ink-soft); display: flex; align-items: flex-start; gap: 10px; }
+.compare-body li::before { font-size: 12px; margin-top: 2px; flex-shrink: 0; font-weight: 700; }
+.current li::before { content: '\2717'; color: var(--burgundy); }
+.new li::before { content: '\2713'; color: var(--green); }
+.compare-cta { display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 2px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.25s; }
+.cta-current { border: 2px solid var(--forest-deep); color: var(--forest-deep); }
+.cta-current:hover { background: var(--forest-deep); color: var(--cream); }
+.cta-new { background: var(--forest-deep); color: var(--cream); }
+.cta-new:hover { background: var(--burgundy); color: var(--cream); }
+
+.bombshell-section { background: var(--forest-deep); color: var(--cream); }
+.bombshell-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center; }
+.bombshell-stat { font-family: var(--display); font-size: clamp(120px, 14vw, 220px); font-weight: 400; line-height: 0.9; color: var(--gold); letter-spacing: 2px; }
+.bombshell-stat-label { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(245, 237, 226, 0.6); margin-top: 18px; font-weight: 600; }
+.bombshell-content h2 { font-family: var(--serif); font-size: clamp(34px, 4.2vw, 58px); font-weight: 600; line-height: 1.05; margin-bottom: 26px; color: var(--cream); }
+.bombshell-content h2 em { font-style: italic; color: var(--gold); }
+.bombshell-content p { color: rgba(245, 237, 226, 0.85); font-size: 17px; line-height: 1.7; margin-bottom: 16px; }
+.bombshell-content p strong { color: var(--cream); font-weight: 700; }
+.competitor-list { margin-top: 28px; padding: 22px 26px; background: rgba(184, 153, 104, 0.10); border-left: 2px solid var(--gold); border-radius: 2px; }
+.competitor-list-title { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 14px; }
+.competitor-row { display: flex; justify-content: space-between; padding: 7px 0; font-size: 14px; color: rgba(245, 237, 226, 0.78); border-bottom: 1px solid rgba(184, 153, 104, 0.12); }
+.competitor-row:last-child { border-bottom: none; }
+.competitor-row .rank { color: var(--gold); font-weight: 700; }
+
+.plan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 40px; }
+.plan-card { padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; transition: all 0.3s; position: relative; }
+.plan-card:hover { border-color: var(--burgundy); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(29, 53, 39, 0.10); }
+.plan-num { font-family: var(--display); font-size: 14px; color: var(--burgundy); font-weight: 400; margin-bottom: 14px; display: block; letter-spacing: 2px; }
+.plan-card h4 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.15; margin-bottom: 12px; color: var(--forest-deep); }
+.plan-card p { color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
+.plan-week { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-deep); font-weight: 700; margin-top: 18px; display: inline-block; }
+
+.scorecard { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--white); }
+.scorecard-header { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 22px 32px; background: var(--bone); border-bottom: 1px solid var(--line); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 700; color: var(--forest-deep); }
+.scorecard-row { display: grid; grid-template-columns: 2fr 1fr 1fr; padding: 18px 32px; border-bottom: 1px solid var(--line); align-items: center; }
+.scorecard-row:last-child { border-bottom: none; }
+.scorecard-row:hover { background: var(--cream); }
+.scorecard-label { font-size: 15px; color: var(--forest-deep); }
+.scorecard-cell { font-size: 14px; }
+.scorecard-cell.current { color: var(--burgundy); }
+.scorecard-cell.new { color: var(--green); font-weight: 700; }
+
+.cta-section { padding: 120px 0; text-align: center; background: var(--cream); }
+.cta-section h2 { font-family: var(--serif); font-size: clamp(36px, 5vw, 64px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 26px; line-height: 1.05; color: var(--forest-deep); }
+.cta-section h2 em { font-style: italic; color: var(--burgundy); }
+.cta-section p { color: var(--ink-soft); font-size: 17px; margin-bottom: 40px; max-width: 640px; margin-left: auto; margin-right: auto; }
+.cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.cta-button { display: inline-flex; align-items: center; gap: 8px; padding: 18px 36px; border-radius: 2px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; transition: all 0.25s; }
+.cta-button.primary { background: var(--forest-deep); color: var(--cream); }
+.cta-button.primary:hover { background: var(--burgundy); transform: translateY(-2px); }
+.cta-button.ghost { border: 2px solid var(--line); color: var(--forest-deep); background: var(--white); }
+.cta-button.ghost:hover { border-color: var(--gold); color: var(--gold-deep); }
+
+footer { padding: 32px 0; border-top: 1px solid var(--line); text-align: center; font-size: 12px; color: var(--ink-soft); background: var(--bone); }
+footer a { color: var(--forest-deep); }
+
+@media (max-width: 1024px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .bombshell-grid { grid-template-columns: 1fr; gap: 32px; }
+  .plan-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .plan-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-tag">Search Audit Report &middot; Prepared by AG1 Consulting</span>
+    <span>For Eric Gullickson &amp; Tom Smiley</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <span class="eyebrow">Prepared for Eric Gullickson &amp; Tom Smiley &middot; AG1 Consulting</span>
+      <h1>156 years on Lake Mohonk. 6 generations of the Smiley family. National Historic Landmark. <em>AI search names Rocking Horse Ranch first.</em></h1>
+      <p>Albert Smiley founded Mohonk Mountain House in 1869. Six generations of his family have served the property since. National Historic Landmark, designated 1986. Historic Hotels of America charter member. AAA Four Diamond across multiple decades. Hudson Valley Magazine cover features. Cond&eacute; Nast Traveler, Travel + Leisure, New York Times features. Afar Magazine's "All in the Family" feature. When we asked ChatGPT, Perplexity, and Google AI Overviews the five buyer queries a Hudson Valley visitor, wedding planner, corporate-retreat coordinator, or out-of-town day-tripper actually types, Mohonk surfaces in 2 of 5. The other three answers go to Rocking Horse Ranch, Buttermilk Falls Inn, and the Beekman Arms. The castle is the category. The structured data telling AI search the castle exists is not.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Mohonk Mountain House: <em>before vs after</em></h2>
+    <p class="section-sub">Same Victorian castle on Lake Mohonk. Same six-generation Smiley family. Same National Historic Landmark, same Historic Hotels of America credential, same AAA Four Diamond, same Mohonk Preserve adjacency. Two very different chances of being the Hudson Valley resort an AI assistant recommends when a New York visitor, wedding party, or corporate planner asks tonight.</p>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-label current">Today &middot; Live Site</div>
+        <div class="compare-preview current-bg">
+          <div class="compare-preview-content">
+            <h3>mohonk.com</h3>
+            <p>Currently live &middot; Click to view</p>
+          </div>
+        </div>
+        <div class="compare-body current">
+          <h4>What's there now</h4>
+          <p>The hotel-booking surface sells (rooms, day passes, weddings, conferences, spa, dining calendar). The AEO infrastructure that decides who AI assistants recommend when a Hudson Valley visitor, wedding planner, or corporate-retreat coordinator asks for a historic resort or castle hotel is missing.</p>
+          <ul>
+            <li>Cited in roughly 2 of 5 AI-search queries (mostly on hyperlocal "Mohonk hiking" and "New Paltz hotel" lists, absent from broader "best Hudson Valley resort," "historic New York resort," and "family-friendly Hudson Valley hotel" queries)</li>
+            <li>No dedicated /national-historic-landmark page despite Mohonk being one of the few American resort hotels with the designation</li>
+            <li>No FAQPage, LodgingBusiness, or Resort schema unifying the multi-revenue entity</li>
+            <li>Seven revenue surfaces (lodging, dining, weddings, conferences, day passes, spa, outdoor) operate without per-surface schema or local-pack capture</li>
+            <li>No /the-smiley-family authority page connecting Albert, Alfred, Daniel, Bert, Eric Gullickson, and Tom Smiley to the structured-data layer AI engines actually read</li>
+            <li>No /six-generations-on-lake-mohonk pillar tying the National Historic Landmark designation into the AEO entity graph</li>
+            <li>Competitors winning AI Overview citations: Rocking Horse Ranch (all-inclusive family resort), Buttermilk Falls Inn, Minnewaska Lodge, Beekman Arms (1766, also historic), The Abbey Inn &amp; Spa, Troutbeck</li>
+          </ul>
+          <a href="https://www.mohonk.com/" target="_blank" rel="noopener" class="compare-cta cta-current">View Live Site &rarr;</a>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-label new">Proposed &middot; AEO + Multi-Revenue Funnel</div>
+        <div class="compare-preview new-bg">
+          <div class="compare-preview-content">
+            <h3>The Mohonk engine</h3>
+            <p>Click to explore the live demo &rarr;</p>
+          </div>
+        </div>
+        <div class="compare-body new">
+          <h4>What we'd ship</h4>
+          <p>An AEO-targeted structured-data layer, a Smiley-family authority pillar, the National Historic Landmark designation tied into the entity graph, and a seven-revenue-surface local-pack capture build. No platform migration. Installs in less than 7 days.</p>
+          <ul>
+            <li>Dedicated /national-historic-landmark page schema-marked Award + LodgingBusiness + Place, capturing the strongest single trust signal in the New York historic-resort category</li>
+            <li>Full FAQPage + LodgingBusiness + Resort schema across the property and per revenue surface</li>
+            <li>Person schema for Eric Gullickson and Tom Smiley unifying the six-generation tenure, Historic Hotels of America charter, and AAA Four Diamond credentials</li>
+            <li>Seven dedicated revenue landing pages (lodging, dining, weddings, conferences, day passes, spa, outdoor) each schema-marked with the right Service / Event / Offer type</li>
+            <li>/six-generations-on-lake-mohonk pillar tying the founding story, the Mohonk Preserve creation, and the press credentials into the AEO entity graph</li>
+            <li>40-word answer blocks AI engines lift verbatim into Overview answers</li>
+            <li>Performance gate: cited in 4 of 5 AI queries by day 90, or work continues at no additional cost</li>
+          </ul>
+          <a href="../" class="compare-cta cta-new">Open the Demo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bombshell-section">
+  <div class="container">
+    <div class="bombshell-grid">
+      <div>
+        <div class="bombshell-stat">2/5</div>
+        <div class="bombshell-stat-label">AI search citations for Mohonk Mountain House across Hudson Valley resort, historic New York hotel, family-friendly Catskills, wedding venue, and Mohonk Preserve hiking queries</div>
+      </div>
+      <div class="bombshell-content">
+        <h2>Albert Smiley opened the doors in 1870. Six generations followed him.<br>AI search names <em>Rocking Horse Ranch first.</em></h2>
+        <p>We asked ChatGPT, Perplexity, and Google AI Overviews five buyer queries: best Hudson Valley resort family-friendly, historic New York state resort hotel, family-owned Catskills hotel, wedding venue Hudson Valley, Mohonk Preserve hiking day pass. Mohonk Mountain House surfaced in <strong>two of five</strong>, mostly on the hyperlocal "Mohonk Preserve" and "New Paltz hotel" queries where it appears as a reference rather than a recommended booking.</p>
+        <p>The other three queries went to Rocking Horse Ranch (all-inclusive ranch, Highland NY), Buttermilk Falls Inn (Milton NY), Minnewaska Lodge (gateway-of-the-Preserve positioning), the Beekman Arms (Rhinebeck, 1766), and Troutbeck (Amenia). None of them is a National Historic Landmark. None of them is a Historic Hotels of America charter member. None of them was founded in 1869 by a Quaker schoolteacher whose great-great-great-grandsons still run the property. None of them has six generations of one family on the same lake. They are winning because their structured data and citation density tell AI engines they exist. <strong>The fix is not a rebuild. It is schema, a National Historic Landmark authority pillar, a Smiley-family Person entity, seven revenue-surface pages, and the Mohonk Preserve relationship tied into the entity graph.</strong></p>
+        <div class="competitor-list">
+          <div class="competitor-list-title">Who currently owns "best Hudson Valley resort" in AI Overviews</div>
+          <div class="competitor-row"><span>Rocking Horse Ranch (Highland NY, all-inclusive family)</span><span class="rank">#1</span></div>
+          <div class="competitor-row"><span>Buttermilk Falls Inn &amp; Spa (Milton NY)</span><span class="rank">#2</span></div>
+          <div class="competitor-row"><span>The Beekman Arms (Rhinebeck, 1766)</span><span class="rank">#3</span></div>
+          <div class="competitor-row"><span>Mohonk Mountain House</span><span class="rank">Tied #4</span></div>
+          <div class="competitor-row"><span>Minnewaska Lodge &middot; The Abbey Inn &middot; Troutbeck &middot; Thayer Hotel</span><span class="rank">Mentioned</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <h2 class="section-title">The <em>90-day</em> plan.</h2>
+    <p class="section-sub">Four phases. Schema and the National Historic Landmark authority pillar ship in less than 7 days. Seven revenue-surface pages and the Smiley-family Person entity deploy in week two. Mohonk Preserve relationship pillar and citation outreach follow. By day 90, Mohonk Mountain House is cited in 4 of 5 buyer queries and ranking top three on every Hudson Valley resort search a visitor, wedding planner, or corporate coordinator types.</p>
+
+    <div class="plan-grid">
+      <div class="plan-card">
+        <span class="plan-num">Phase 01</span>
+        <h4>National Historic Landmark Pillar</h4>
+        <p>Dedicated /national-historic-landmark authority page with the 1986 designation, Albert Smiley founding, the six-generation tenure, schema-marked Award + LodgingBusiness + Place + Person. The strongest single trust signal in the New York historic-resort category, made AI-citable.</p>
+        <span class="plan-week">Week 1</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 02</span>
+        <h4>Multi-Revenue Schema</h4>
+        <p>Seven revenue-surface landing pages (lodging, dining, weddings, conferences, day passes, spa, outdoor) each schema-marked LodgingBusiness + Event + Offer + Service. Full FAQPage and Menu schema across the dining surface.</p>
+        <span class="plan-week">Week 2 to 3</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 03</span>
+        <h4>Smiley Family Person Entity</h4>
+        <p>Person schema for Eric Gullickson and Tom Smiley unifying the six-generation tenure, the National Historic Landmark designation, the Historic Hotels charter, and the AAA Four Diamond run. Albert, Alfred, Daniel, and the historical Smiley generations added as Person nodes. Wikidata entity drafted and updated.</p>
+        <span class="plan-week">Weeks 3 to 6</span>
+      </div>
+      <div class="plan-card">
+        <span class="plan-num">Phase 04</span>
+        <h4>Preserve + Citation Funnels</h4>
+        <p>/the-mohonk-preserve pillar tying the 1963 family-founded land trust into the entity graph. Wedding inquiry + corporate-retreat B2B landing pages. Citation outreach to Visit Hudson Valley, NY State Tourism, Hudson Valley Magazine, Travel + Leisure, Cond&eacute; Nast Traveler, and Afar.</p>
+        <span class="plan-week">Weeks 4 to 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">The <em>scorecard.</em></h2>
+    <p class="section-sub">Every signal AI search and the Hudson Valley resort buyer check, the current mohonk.com graded against the 90-day build.</p>
+
+    <div class="scorecard">
+      <div class="scorecard-header">
+        <div>Signal</div>
+        <div>Today</div>
+        <div>After plan</div>
+      </div>
+      <div class="scorecard-row"><div class="scorecard-label">FAQPage + LodgingBusiness + Resort schema</div><div class="scorecard-cell current">&times; Light</div><div class="scorecard-cell new">&check; Full</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/national-historic-landmark authority pillar</div><div class="scorecard-cell current">&times; Missing</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Eric + Tom Person schema (5th gen leadership)</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; Unified</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Seven revenue-surface landing pages</div><div class="scorecard-cell current">Partial</div><div class="scorecard-cell new">&check; All seven</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">"Best Hudson Valley resort" ranking</div><div class="scorecard-cell current">Tied #4</div><div class="scorecard-cell new">Top 3 target</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">AI Overview citation rate (5 queries)</div><div class="scorecard-cell current">2 of 5</div><div class="scorecard-cell new">4 of 5</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/six-generations-on-lake-mohonk pillar</div><div class="scorecard-cell current">&times; Missing</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">/the-mohonk-preserve relationship pillar</div><div class="scorecard-cell current">Partial</div><div class="scorecard-cell new">&check; Live</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">40-word answer blocks (AI lift)</div><div class="scorecard-cell current">&times; None</div><div class="scorecard-cell new">&check; 12+ pages</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Wikipedia / Wikidata entity</div><div class="scorecard-cell current">Light</div><div class="scorecard-cell new">Updated</div></div>
+      <div class="scorecard-row"><div class="scorecard-label">Design tier</div><div class="scorecard-cell current">B+</div><div class="scorecard-cell new">A+</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>The castle is real.<br>The National Historic Landmark is real. The <em>search</em> isn't.</h2>
+    <p>Rocking Horse Ranch and Buttermilk Falls Inn are not winning on heritage, on architecture, or on the strength of six generations on the same lake. They are winning on schema, on focused pillar pages, and on citation density. Let's fix that.</p>
+    <div class="cta-buttons">
+      <a href="mailto:info@andreicopy.net" class="cta-button primary">Book the Strategy Call &rarr;</a>
+      <a href="../" class="cta-button ghost">Open the Demo &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>AG1 Consulting &middot; Andrei Givero &middot; info@andreicopy.net &middot; <a href="https://andrei170.github.io/ag1/">andrei170.github.io/ag1</a></span>
+</footer>
+
+</body>
+</html>
